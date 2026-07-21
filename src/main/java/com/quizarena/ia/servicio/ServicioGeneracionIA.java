@@ -149,7 +149,9 @@ public class ServicioGeneracionIA {
         return texto.asText();
     }
 
-    private List<PreguntaGeneradaDTO> parsearYValidar(String textoJson, int cantidadPedida) {
+    // Visibilidad de paquete a proposito: permite probar la validacion
+    // directamente, sin tener que simular la llamada HTTP a Gemini.
+    List<PreguntaGeneradaDTO> parsearYValidar(String textoJson, int cantidadPedida) {
         JsonNode raiz;
         try {
             raiz = mapper.readTree(textoJson);
