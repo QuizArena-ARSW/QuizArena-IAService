@@ -70,14 +70,19 @@ public class ServicioGeneracionIA {
     private final String modelo;
     private final JsonNode esquemaJson;
 
-    public ServicioGeneracionIA(ObjectMapper mapper,
+    // El builder se recibe inyectado (en vez de RestClient.builder() directo)
+    // para poder apuntar el RestClient a un servidor simulado en las pruebas,
+    // sin tocar el codigo de produccion. Spring provee un RestClient.Builder
+    // por defecto automaticamente (RestClientAutoConfiguration).
+    public ServicioGeneracionIA(RestClient.Builder restClientBuilder,
+                                ObjectMapper mapper,
                                 @Value("${quizarena.ia.gemini.api-key}") String apiKey,
                                 @Value("${quizarena.ia.gemini.modelo}") String modelo,
                                 @Value("${quizarena.ia.gemini.url-base}") String urlBase) {
         this.mapper = mapper;
         this.apiKey = apiKey;
         this.modelo = modelo;
-        this.restClient = RestClient.builder().baseUrl(urlBase).build();
+        this.restClient = restClientBuilder.baseUrl(urlBase).build();
         try {
             this.esquemaJson = mapper.readTree(ESQUEMA_RESPUESTA);
         } catch (Exception e) {

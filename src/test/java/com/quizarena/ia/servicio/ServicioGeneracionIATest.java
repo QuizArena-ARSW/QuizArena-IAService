@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.quizarena.ia.dto.PreguntaGeneradaDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
@@ -23,6 +24,7 @@ class ServicioGeneracionIATest {
     @BeforeEach
     void setUp() {
         servicio = new ServicioGeneracionIA(
+                RestClient.builder(),
                 new ObjectMapper(),
                 "api-key-de-prueba",
                 "gemini-flash-latest",
